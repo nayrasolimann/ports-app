@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Well-Known Ports</title>
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000;
+        color: white;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff4da6;
+        padding: 20px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 20px;
+        width: 80%;
+        margin: auto;
+    }
+
+    .app {
+        background-color: #111;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 10px rgba(255, 77, 166, 0.2);
+    }
+
+    .app:hover {
+        transform: scale(1.05);
+    }
+
+    .icon {
+        font-size: 28px;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .port {
+        color: #ff4da6;
+        font-weight: bold;
+    }
+
+    /* Popup */
+    .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .popup-content {
+        background: #111;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        width: 300px;
+        box-shadow: 0 0 20px rgba(255, 77, 166, 0.3);
+    }
+
+    .close {
+        margin-top: 15px;
+        background: #ff4da6;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+function showDetails(service, protocol, usage) {
+    document.getElementById("details").innerHTML =
+        "<b>Service:</b> " + service + "<br><br>" +
+        "<b>Protocol:</b> " + protocol + "<br><br>" +
+        "<b>Usage:</b> " + usage;
+
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</head>
+<body>
+
+<h1>Well-Known Ports</h1>
+
+<div class="grid">
+
+    <div class="app" onclick="showDetails('FTP','TCP','File transfer')">
+        <div class="icon"><i class="fa-solid fa-folder"></i></div>
+        <div class="port">Port 21</div>
+    </div>
+
+    <div class="app" onclick="showDetails('SSH','TCP','Secure remote login')">
+        <div class="icon"><i class="fa-solid fa-lock"></i></div>
+        <div class="port">Port 22</div>
+    </div>
+
+    <div class="app" onclick="showDetails('Telnet','TCP','Remote login (not secure)')">
+        <div class="icon"><i class="fa-solid fa-desktop"></i></div>
+        <div class="port">Port 23</div>
+    </div>
+
+    <div class="app" onclick="showDetails('SMTP','TCP','Sending emails')">
+        <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="port">Port 25</div>
+    </div>
+
+    <div class="app" onclick="showDetails('DNS','UDP/TCP','Domain resolution')">
+        <div class="icon"><i class="fa-solid fa-globe"></i></div>
+        <div class="port">Port 53</div>
+    </div>
+
+    <div class="app" onclick="showDetails('HTTP','TCP','Web browsing')">
+        <div class="icon"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="port">Port 80</div>
+    </div>
+
+    <div class="app" onclick="showDetails('POP3','TCP','Receive emails')">
+        <div class="icon"><i class="fa-solid fa-inbox"></i></div>
+        <div class="port">Port 110</div>
+    </div>
+
+    <div class="app" onclick="showDetails('IMAP','TCP','Access emails on server')">
+        <div class="icon"><i class="fa-solid fa-paper-plane"></i></div>
+        <div class="port">Port 143</div>
+    </div>
+
+    <div class="app" onclick="showDetails('HTTPS','TCP','Secure web browsing')">
+        <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="port">Port 443</div>
+    </div>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2 style="color:#ff4da6;">Details</h2>
+        <p id="details"></p>
+        <button class="close" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+</body>
+</html>
